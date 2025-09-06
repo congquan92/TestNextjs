@@ -27,8 +27,10 @@ import {
 } from "@/components/ui/sheet";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from 'next/navigation'; 
 
 export function Navbar() {
+    const router = useRouter();
     const features = [
         {
             title: "Testing",
@@ -112,7 +114,7 @@ export function Navbar() {
                     </NavigationMenu>
                     <div className="hidden items-center gap-4 lg:flex">
                         <Button variant="outline" className="cursor-pointer">Sign in</Button>
-                        <Button className="cursor-pointer">Login</Button>
+                        <Button className="cursor-pointer" onClick={() => { router.push('/auth/login')}}>Login</Button>
                     </div>
                     <Sheet>
                         <SheetTrigger asChild className="lg:hidden">
